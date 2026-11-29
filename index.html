@@ -334,12 +334,12 @@ function applySeats() {
     });
   });
   const m = $('fullMsg');
-  if (pz && hc) { m.textContent = CLOSED.free ? 'تم الاكتفاء بالتسجيل 💛 شكراً لاهتمامكم، ونشوفكم في فعالياتنا الجاية.' : 'تم الاكتفاء بالتسجيل في الورش 💛 والتسجيل متاح في الفعاليات المجانية والألعاب الخارجية.'; m.classList.remove('hide'); $('goReg').classList.add('hide'); }
+  if (pz && hc) { m.textContent = CLOSED.free ? 'انتهى التسجيل 💛 شكراً لاهتمامكم، ونلقاكم في ورشة قادمة بإذن الله 🌷' : 'تم الاكتفاء بالتسجيل في الورش 💛 والتسجيل متاح في الفعاليات المجانية والألعاب الخارجية.'; m.classList.remove('hide'); $('goReg').classList.add('hide'); }
   else if (pz || hc) { m.textContent = (pz ? 'تم الاكتفاء بالتسجيل في ورشة البيتزا 🍕' : 'تم الاكتفاء بالتسجيل في ورشة الهوت شوكلت ☕') + '، والتسجيل متاح في ' + (pz ? 'ورشة الهوت شوكلت' : 'ورشة البيتزا') + '.'; m.classList.remove('hide'); $('goReg').classList.remove('hide'); }
   else { m.classList.add('hide'); $('goReg').classList.remove('hide'); }
   const fb = document.querySelector('.free .btn');
   if (fb) { fb.disabled = !!CLOSED.free; fb.textContent = CLOSED.free ? 'تم الاكتفاء بالتسجيل في الفعاليات المجانية' : 'بنحضر الفعاليات المجانية 🎈'; }
-  if (CLOSED.free && pz && hc) m.classList.remove('hide');
+  if (CLOSED.free && pz && hc) { m.classList.remove('hide'); if (fb) fb.classList.add('hide'); } else if (fb) fb.classList.remove('hide');
   else if (CLOSED.free && !pz && !hc) { m.textContent = 'تم الاكتفاء بالتسجيل في الفعاليات المجانية، والتسجيل متاح في الورش.'; m.classList.remove('hide'); }
 }
 function seatErr(ks) {
